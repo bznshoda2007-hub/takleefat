@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="بوابة تسليم تكليفات التطبيقات الميدانية والدفتر التفاعلي – قسم التدريب الرياضي – كلية علوم الرياضة – جامعة المنيا" />
+  <meta property="og:title" content="كلية علوم الرياضة – جامعة المنيا" />
+  <meta property="og:description" content="بوابة تسليم تكليفات التطبيقات الميدانية والدفتر التفاعلي" />
+  <meta name="theme-color" content="#050f2b" />
+  <title>حساب الطالب — كلية علوم الرياضة جامعة المنيا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/sports-training-mark.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="student">
+  <a class="skip-link" href="#mainContent">تخطي إلى المحتوى</a>
+  <header class="app-bar">
+    <a class="app-brand" href="index.html" aria-label="الصفحة الرئيسية">
+      <img src="assets/sports-training-mark.png" alt="" /><img src="assets/faculty-sports-sciences.jpg" alt="" /><img src="assets/minia-university.jpg" alt="" />
+      <span><strong>كلية علوم الرياضة – جامعة المنيا</strong><small>بوابة تسليم تكليفات التطبيقات الميدانية والدفتر التفاعلي</small></span>
+    </a>
+    <div class="dev-tag" dir="ltr"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M9 4 2 12l7 8M23 4l7 8-7 8M19 2l-6 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Developed by<b>Mahmoud Rapea</b></span></div>
+  </header>
+
+  <main class="content" id="mainContent">
+    <section class="dashboard" id="studentDashboard">
+      <div class="section-heading">
+        <div><p class="eyebrow">حساب الطالب</p><h2>مرحبًا <span id="studentWelcome"></span></h2></div>
+        <button class="text-btn" id="studentLogout" type="button">تسجيل الخروج</button>
+      </div>
+      <div class="dashboard-panel deadline-panel" id="studentDeadlinePanel">
+        <h3>موعد انتهاء التسليم</h3>
+        <p id="studentDeadlineText" class="muted">جارٍ تحميل موعد التسليم...</p>
+      </div>
+      <div class="dashboard-panel">
+        <h3>إشعاراتي</h3>
+        <div id="studentNotifications" class="submission-list"><p class="muted">جارٍ تحميل الإشعارات...</p></div>
+      </div>
+      <div class="dashboard-panel">
+        <h3>رفع الدفتر التفاعلي</h3>
+        <p class="muted">ارفع ملف الدفتر التفاعلي. الصيغ المسموح بها: PDF وWord والصور. الحد الأقصى 20 ميجابايت.</p>
+        <form id="uploadForm" class="form-grid">
+          <label>ملف الدفتر التفاعلي<input id="notebookFile" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required /></label>
+          <button class="primary-btn full" type="submit" id="uploadSubmit">إرسال الدفتر</button>
+          <p class="notice" id="uploadMessage" role="status"></p>
+        </form>
+      </div>
+      <div class="dashboard-panel">
+        <h3>تسليماتي السابقة</h3>
+        <div id="mySubmissions" class="submission-list"><p class="muted">سجّل الدخول لعرض تسليماتك.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="main-footer"><span class="cap-icon">🎓</span><strong>قسم التدريب الرياضي – كلية علوم الرياضة – جامعة المنيا</strong><span class="footer-motto">بالعلم .. نرتقي</span></footer>
+
+  <div class="result-overlay hidden" id="resultOverlay" data-kind="success">
+    <div class="result-dialog" role="alertdialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultText">
+      <div class="result-icon" id="resultIcon"></div>
+      <h3 id="resultTitle"></h3>
+      <p id="resultText"></p>
+      <button class="primary-btn" type="button" id="resultClose">حسنًا</button>
+    </div>
+  </div>
+
+    <footer class="developer-credit" aria-label="حقوق التطوير">
+      <span>© 2026 جميع الحقوق محفوظة</span>
+      
+    </footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

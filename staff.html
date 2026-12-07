@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="بوابة تسليم تكليفات التطبيقات الميدانية والدفتر التفاعلي – قسم التدريب الرياضي – كلية علوم الرياضة – جامعة المنيا" />
+  <meta property="og:title" content="كلية علوم الرياضة – جامعة المنيا" />
+  <meta property="og:description" content="بوابة تسليم تكليفات التطبيقات الميدانية والدفتر التفاعلي" />
+  <meta name="theme-color" content="#050f2b" />
+  <title>لوحة الدكتور — كلية علوم الرياضة جامعة المنيا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/sports-training-mark.png" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="staff">
+  <a class="skip-link" href="#mainContent">تخطي إلى المحتوى</a>
+  <header class="app-bar">
+    <a class="app-brand" href="index.html" aria-label="الصفحة الرئيسية">
+      <img src="assets/sports-training-mark.png" alt="" /><img src="assets/faculty-sports-sciences.jpg" alt="" /><img src="assets/minia-university.jpg" alt="" />
+      <span><strong>كلية علوم الرياضة – جامعة المنيا</strong><small>بوابة تسليم تكليفات التطبيقات الميدانية والدفتر التفاعلي</small></span>
+    </a>
+    <div class="dev-tag" dir="ltr"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M9 4 2 12l7 8M23 4l7 8-7 8M19 2l-6 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Developed by<b>Mahmoud Rapea</b></span></div>
+  </header>
+
+  <main class="content" id="mainContent">
+    <section class="dashboard" id="staffDashboard">
+      <div class="section-heading">
+        <div><p class="eyebrow">لوحة الإدارة الأكاديمية</p><h2>لوحة تحكم منسق المقرر والقائم بالتدريس والتدريب</h2></div>
+        <button class="text-btn" id="staffLogout" type="button">تسجيل الخروج</button>
+      </div>
+      <div class="stats"><div><strong id="totalCount">—</strong><span>إجمالي التسليمات</span></div><div><strong id="reviewCount">—</strong><span>قيد المراجعة</span></div><div><strong id="reviewedCount">—</strong><span>تمت المراجعة</span></div><div><strong id="studentCount">—</strong><span>عدد الطلاب</span></div></div>
+      <div class="dashboard-panel deadline-panel">
+        <h3>إدارة موعد انتهاء التسليم</h3>
+        <p class="muted">حدد الموعد النهائي، ويمكنك السماح باستقبال التسليمات المتأخرة.</p>
+        <form id="deadlineForm" class="form-grid deadline-form">
+          <label>تاريخ ووقت الانتهاء<input id="deadlineInput" type="datetime-local" /></label>
+          <label class="check-label"><input id="allowLateInput" type="checkbox" /> السماح بالتسليم بعد الموعد</label>
+          <button class="primary-btn" type="submit" id="deadlineSubmit">حفظ موعد التسليم</button>
+          <p class="notice" id="deadlineMessage" role="status"></p>
+        </form>
+      </div>
+      <div class="dashboard-panel">
+        <div class="section-heading dashboard-tools"><h3>التقارير</h3><div class="report-actions"><button class="outline-btn" id="exportCsv" type="button">تصدير CSV</button><button class="outline-btn" id="printReport" type="button">طباعة التقرير</button></div></div>
+        <div class="chart-summary" id="statusSummary">جارٍ تحميل الإحصائيات...</div>
+      </div>
+      <div class="dashboard-panel">
+        <div class="section-heading dashboard-tools">
+          <h3>تسليمات الطلاب</h3>
+          <button class="outline-btn" type="button" id="refreshSubmissions">تحديث البيانات</button>
+        </div>
+        <div class="filters-row">
+          <label class="filter-search">بحث بالاسم أو الرقم الجامعي
+            <input id="submissionSearch" type="search" placeholder="اكتب اسم الطالب أو رقمه..." />
+          </label>
+          <label>حالة التسليم
+            <select id="statusFilter">
+              <option value="all">كل الحالات</option>
+              <option value="submitted">تم الاستلام / قيد المراجعة</option>
+              <option value="reviewed">تمت المراجعة</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>الطالب</th><th>الرقم الجامعي</th><th>الفرقة</th><th>الملفات</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="allSubmissions"><tr><td colspan="6">لا توجد بيانات للعرض.</td></tr></tbody></table></div>
+        <p class="notice" id="staffMessage" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="main-footer"><span class="cap-icon">🎓</span><strong>قسم التدريب الرياضي – كلية علوم الرياضة – جامعة المنيا</strong><span class="footer-motto">بالعلم .. نرتقي</span></footer>
+
+  <div class="note-overlay hidden" id="noteOverlay">
+    <form class="note-dialog" id="noteForm" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+      <div class="note-head">
+        <span class="note-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        <div><h3 id="noteTitle">ملاحظة الدكتور للطالب</h3><p id="noteStudent" class="note-student"></p></div>
+      </div>
+      <label class="note-label" for="noteInput">اكتب ملاحظتك <small>(اختياري — ستظهر للطالب في صفحته)</small></label>
+      <textarea id="noteInput" rows="6" maxlength="1000" placeholder="مثال: أحسنت، الدفتر منظم. يرجى مراجعة بند التطبيق الميداني الثالث."></textarea>
+      <div class="note-meta">
+        <div class="note-chips" aria-label="ملاحظات سريعة">
+          <button type="button" data-note-chip="عمل ممتاز، أحسنت.">عمل ممتاز</button>
+          <button type="button" data-note-chip="يرجى استكمال النواقص وإعادة رفع الدفتر.">استكمال النواقص</button>
+          <button type="button" data-note-chip="الملف غير واضح، أعد رفعه بجودة أفضل.">الملف غير واضح</button>
+        </div>
+        <span class="note-counter" id="noteCounter">0 / 1000</span>
+      </div>
+      <p class="notice" id="noteMessage" role="status"></p>
+      <div class="note-actions">
+        <button class="primary-btn" type="submit" id="noteSave">حفظ الملاحظة وتمت المراجعة</button>
+        <button class="outline-btn" type="button" id="noteCancel">إلغاء</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="result-overlay hidden" id="resultOverlay" data-kind="success">
+    <div class="result-dialog" role="alertdialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultText">
+      <div class="result-icon" id="resultIcon"></div>
+      <h3 id="resultTitle"></h3>
+      <p id="resultText"></p>
+      <button class="primary-btn" type="button" id="resultClose">حسنًا</button>
+    </div>
+  </div>
+
+    <footer class="developer-credit" aria-label="حقوق التطوير">
+      <span>© 2026 جميع الحقوق محفوظة</span>
+      
+    </footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

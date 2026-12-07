@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="بوابة تسليم تكليفات التطبيقات الميدانية والدفتر التفاعلي – قسم التدريب الرياضي – كلية علوم الرياضة – جامعة المنيا" />
+  <meta property="og:title" content="كلية علوم الرياضة – جامعة المنيا" />
+  <meta property="og:description" content="بوابة تسليم تكليفات التطبيقات الميدانية والدفتر التفاعلي" />
+  <meta name="theme-color" content="#050f2b" />
+  <title>بوابة تسليم تكليفات التطبيقات الميدانية والدفتر التفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/sports-training-mark.png" />
+  <link rel="preload" as="image" href="assets/landing-bg.jpg" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#mainContent">تخطي إلى المحتوى</a>
+  <div class="landing" id="home">
+    <div class="bg-plate" aria-hidden="true"></div>
+    <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+    <header class="nav">
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a class="nav-home" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg>الرئيسية</a>
+        <a href="#about">عن النظام</a>
+        <a href="#guide">تعليمات الاستخدام</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <div class="dev-tag" dir="ltr"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M9 4 2 12l7 8M23 4l7 8-7 8M19 2l-6 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Developed by<b>Mahmoud Rapea</b></span></div>
+    </header>
+
+    <div class="brand-logos" aria-label="شعارات قسم التدريب الرياضي وكلية علوم الرياضة وجامعة المنيا">
+      <img decoding="async" class="brand-logo" src="assets/sports-training-mark.png" alt="شعار قسم التدريب الرياضي" />
+      <img decoding="async" class="brand-logo brand-logo-main" src="assets/faculty-sports-sciences.jpg" alt="شعار كلية علوم الرياضة - جامعة المنيا" />
+      <img decoding="async" class="brand-logo" src="assets/minia-university.jpg" alt="شعار جامعة المنيا" />
+    </div>
+
+    <main class="landing-grid" id="mainContent">
+      <section class="hero-copy" aria-label="عن البوابة">
+        <h1><span class="h1-main">كلية علوم الرياضة</span><span class="h1-sub">جامعة المنيا</span></h1>
+        <p class="portal-pill"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M24 4 2 14l22 10 22-10L24 4Z" fill="currentColor"/><path d="M10 21v10c8 8 20 8 28 0V21l-14 6-14-6Z" fill="currentColor"/><path d="M44 15v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>بوابة تسليم تكليفات التطبيقات الميدانية<br>والدفتر التفاعلي</span></p>
+        <p class="motto">معاً .. نحو التميز الرياضي والعلمي</p>
+      </section>
+
+      <form class="login-card student-card" id="studentLoginForm" novalidate>
+        <svg class="lc-icon" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 4 2 18l30 14 30-14L32 4Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M14 27v14c10 11 26 11 36 0V27" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><path d="M58 20v20" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="58" cy="44" r="3.5" fill="currentColor"/></svg>
+        <h2>تسجيل دخول الطلاب</h2>
+        <p class="lc-sub">ادخل بحسابك للبدء</p>
+        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg><input id="studentLoginEmail" type="email" autocomplete="email" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني للطالب" required /></label>
+        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><input id="studentLoginPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور" aria-label="كلمة المرور" required /><button class="eye-btn" type="button" data-toggle-password="studentLoginPassword" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.200A9.9 9.9 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.800M6.3 7.700C3.8 9.4 2 12 2 12s3.6 6 10 6a9.8 9.8 0 0 0 3.9-.8M9.9 9.900a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></label>
+        <button class="lc-btn lc-btn-blue" type="submit" id="studentLoginBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M9 12h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>دخول</button>
+        <div class="lc-links">
+          <button class="lc-link" type="button" id="goRegister"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-4 3.2-6 7-6m7-1v7m-3.5-3.5H20.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>إنشاء حساب جديد</button>
+          <button class="lc-link lc-link-quiet" type="button" id="goForgot">نسيت كلمة المرور؟</button>
+        </div>
+        <p class="lc-msg" id="studentLoginMsg" role="status"></p>
+      </form>
+
+      <form class="login-card staff-card" id="staffLoginForm" novalidate>
+        <svg class="lc-icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M10 60c0-14 9-22 22-22s22 8 22 22" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M24 40l8 10 8-10M32 50v10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h2>تسجيل دخول الدكتور</h2>
+        <p class="lc-sub">ادخل بحسابك لإدارة التسليمات</p>
+        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg><input id="staffLoginEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني" aria-label="البريد الإلكتروني للدكتور" required /></label>
+        <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.2" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><input id="staffLoginPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور" aria-label="كلمة المرور" required /><button class="eye-btn" type="button" data-toggle-password="staffLoginPassword" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg><svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.200A9.9 9.9 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.2 3.800M6.3 7.700C3.8 9.4 2 12 2 12s3.6 6 10 6a9.8 9.8 0 0 0 3.9-.8M9.9 9.900a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></label>
+        <button class="lc-btn lc-btn-purple" type="submit" id="staffLoginBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M9 12h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>دخول</button>
+        <div class="lc-links">
+          <button class="lc-link" type="button" id="goDashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11m7 9V4m7 16v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>لوحة التحكم</button>
+        </div>
+        <p class="lc-msg" id="staffLoginMsg" role="status"></p>
+      </form>
+    </main>
+
+    <div class="bottom-bar">
+    <ul class="features" aria-label="مميزات البوابة">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5.5c0 4.7 3.2 8.2 8 9.5 4.8-1.3 8-4.8 8-9.5V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>آمن وموثوق</strong><span>مع Supabase</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><strong>سريع وسهل الاستخدام</strong><span>على جميع الأجهزة</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13h4v7zm6 0V5h4v15zm6 0V9h4v11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><div><strong>متابعة فورية</strong><span>لجميع التسليمات</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.5c0 3 1.5 4.5 3.8 5M17 6h3.5c0 3-1.5 4.5-3.8 5M12 14v4m-4 3h8m-6-3h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>دعم أكاديمي متميز</strong></div></li>
+    </ul>
+
+    <div class="slogan-chip">كلية علوم الرياضة .. مصنع الأبطال</div>
+    </div>
+  </div>
+
+  <main class="content">
+    <section class="info-grid">
+      <article class="info-card" id="about">
+        <h3>عن النظام</h3>
+        <p>بوابة إلكترونية لتسليم تكليفات التطبيقات الميدانية والدفتر التفاعلي لطلاب قسم التدريب الرياضي، تتيح للطالب رفع ملفه ومتابعة حالته، وللدكتور مراجعة كل التسليمات وإدارة الموعد النهائي من مكان واحد.</p>
+      </article>
+      <article class="info-card" id="guide">
+        <h3>تعليمات الاستخدام</h3>
+        <ol>
+          <li>أنشئ حساب طالب جديد ببياناتك الجامعية.</li>
+          <li>اكتب كود التأكيد الذي يصل إلى بريدك الإلكتروني.</li>
+          <li>ارفع الدفتر التفاعلي بصيغة PDF أو Word أو صورة (حتى 20 ميجابايت).</li>
+          <li>تابع حالة التسليم والإشعارات من حسابك.</li>
+        </ol>
+      </article>
+      <article class="info-card" id="contact">
+        <h3>تواصل معنا</h3>
+        <p>لأي مشكلة في الدخول أو التسليم، تواصل معنا على الرقم:</p>
+        <p class="contact-phone"><a href="tel:+201552594776" dir="ltr">01552594776</a></p>
+      </article>
+    </section>
+
+    <section class="auth-section hidden" id="authSection">
+      <div class="section-heading">
+        <div><p class="eyebrow" id="authEyebrow">بوابة الطالب</p><h2 id="authTitle">تسجيل الدخول</h2></div>
+        <button class="text-btn" id="closeAuth" type="button">إغلاق ×</button>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" id="loginTab" type="button">تسجيل الدخول</button>
+        <button class="tab" id="registerTab" type="button">إنشاء حساب طالب</button>
+      </div>
+      <form id="authForm" class="form-grid">
+        <div id="registerFields" class="hidden">
+          <label>اسم الطالب بالكامل<input id="studentName" type="text" autocomplete="name" placeholder="اكتب الاسم رباعيًّا" /></label>
+          <label>الرقم الجامعي<input id="studentNumber" type="text" placeholder="الرقم الجامعي" /></label>
+          <label>الفرقة الدراسية<input id="studentYear" type="text" placeholder="مثال: الفرقة الثالثة" /></label>
+        </div>
+        <label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required /></label>
+        <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور" required /></label>
+        <label class="check-label"><input id="showPassword" type="checkbox" /> إظهار كلمة المرور</label>
+        <button class="primary-btn full" type="submit" id="authSubmit">تسجيل الدخول</button>
+        <button class="text-btn" type="button" id="forgotPassword">نسيت كلمة المرور؟</button>
+        <p class="notice" id="authMessage" role="status"></p>
+      </form>
+      <form id="verifyForm" class="form-grid hidden">
+        <p class="muted">أرسلنا كود التأكيد إلى <strong id="verifyEmail" dir="ltr"></strong><br>افتح بريدك واكتب الكود هنا. لو لم تجده، راجع مجلد الرسائل غير المرغوب فيها (Spam).</p>
+        <label>كود التأكيد<input id="otpCode" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="12" required /></label>
+        <button class="primary-btn full" type="submit" id="verifySubmit">تأكيد الحساب</button>
+        <button class="outline-btn" type="button" id="resendCode">إعادة إرسال الكود</button>
+        <button class="text-btn" type="button" id="backToLogin">رجوع لتسجيل الدخول</button>
+        <p class="notice" id="verifyMessage" role="status"></p>
+      </form>
+      <form id="resetForm" class="form-grid hidden">
+        <p class="muted">لو كان البريد <strong id="resetEmail" dir="ltr"></strong> مسجلًا فسيصلك كود. اكتبه ثم اختر كلمة مرور جديدة. راجع أيضًا مجلد Spam.</p>
+        <label>كود الاستعادة<input id="resetCode" class="code-input" type="text" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="12" required /></label>
+        <label>كلمة المرور الجديدة<input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="ثمانية أحرف على الأقل" required /></label>
+        <label class="check-label"><input id="showNewPassword" type="checkbox" /> إظهار كلمة المرور</label>
+        <button class="primary-btn full" type="submit" id="resetSubmit">حفظ كلمة المرور</button>
+        <button class="outline-btn" type="button" id="resendReset">إعادة إرسال الكود</button>
+        <button class="text-btn" type="button" id="cancelReset">رجوع لتسجيل الدخول</button>
+        <p class="notice" id="resetMessage" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="main-footer"><span class="cap-icon">🎓</span><strong>قسم التدريب الرياضي – كلية علوم الرياضة – جامعة المنيا</strong><span class="footer-motto">بالعلم .. نرتقي</span></footer>
+
+  <div class="result-overlay hidden" id="resultOverlay" data-kind="success">
+    <div class="result-dialog" role="alertdialog" aria-modal="true" aria-labelledby="resultTitle" aria-describedby="resultText">
+      <div class="result-icon" id="resultIcon"></div>
+      <h3 id="resultTitle"></h3>
+      <p id="resultText"></p>
+      <button class="primary-btn" type="button" id="resultClose">حسنًا</button>
+    </div>
+  </div>
+
+    <footer class="developer-credit" aria-label="حقوق التطوير">
+      <span>© 2026 جميع الحقوق محفوظة</span>
+      
+    </footer>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="fx.js" defer></script>
+</body>
+</html>
